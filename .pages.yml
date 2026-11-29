@@ -1,0 +1,44 @@
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+content:
+  - name: site
+    label: Site copy and settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: title, label: Show name, type: string, required: true }
+      - { name: host, label: Host, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string, required: true }
+      - { name: statement, label: Hero statement, type: string, required: true }
+      - { name: launch, label: Launch label, type: string }
+      - { name: description, label: Search description, type: text }
+      - { name: intro, label: What to expect intro, type: text }
+      - { name: about, label: Amber introduction, type: text }
+      - { name: facebookUrl, label: Verified Facebook URL, type: string }
+      - { name: contactEmail, label: Public contact email, type: string }
+      - { name: newsletterAction, label: Newsletter form endpoint, type: string }
+      - { name: newsletterProviderName, label: Newsletter provider name, type: string }
+      - { name: url, label: Site URL, type: string, readonly: true }
+  - name: episodes
+    label: Episodes
+    type: collection
+    path: src/episodes
+    exclude: [episodes.11tydata.js, "*.sample"]
+    filename: "{primary}.md"
+    view: { primary: title, sort: publishDate, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: status
+        label: Publication status
+        type: select
+        options: { values: [draft, published] }
+      - { name: publishDate, label: Publish date, type: date }
+      - { name: excerpt, label: Card summary, type: text }
+      - { name: guest, label: Guest, type: string }
+      - { name: contentNote, label: Content note, type: text }
+      - { name: watchUrl, label: Watch URL, type: string }
+      - { name: listenUrl, label: Listen URL, type: string }
+      - { name: transcriptUrl, label: Transcript URL, type: string }
+      - { name: body, label: Show notes, type: rich-text }

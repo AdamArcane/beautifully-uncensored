@@ -1,0 +1,4 @@
+---
+layout: base.njk
+---
+<section class="interior section"><article class="wrap narrow"><p class="kicker">BEAUTIFULLY UNCENSORED / EPISODE</p><h1>{{ title }}</h1><p class="episode-meta">{{ publishDate | dateDisplay }}{% if guest %} · With {{ guest }}{% endif %}</p>{% if contentNote %}<p class="micro"><strong>Content note:</strong> {{ contentNote }}</p>{% endif %}<p class="intro">{{ excerpt }}</p><div class="episode-actions">{% if watchUrl %}<a class="button" href="{{ watchUrl | escape }}">Watch episode ↗</a>{% endif %}{% if listenUrl %}<a class="button" href="{{ listenUrl | escape }}">Listen to episode ↗</a>{% endif %}</div><div class="show-notes">{{ content | safe }}</div>{% if transcriptUrl %}<p><a href="{{ transcriptUrl | escape }}">Read the transcript →</a></p>{% endif %}<p><a href="/episodes/">← All episodes</a></p></article></section>

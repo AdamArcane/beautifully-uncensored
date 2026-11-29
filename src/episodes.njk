@@ -1,0 +1,6 @@
+---
+layout: base.njk
+title: Episodes
+permalink: /episodes/index.html
+---
+<section class="interior section"><div class="wrap"><p class="kicker">THE CONVERSATIONS</p><h1>Episodes<span class="period">.</span></h1><div class="theme-grid">{% for item in collections.publishedEpisodes %}<article class="theme-card"><p class="kicker">{{ item.data.publishDate | dateDisplay }}</p><h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2><p>{{ item.data.excerpt }}</p></article>{% endfor %}</div></div></section>
