@@ -26,7 +26,7 @@
         <a href="/#expect">The show</a><a href="/about/">About Amber</a>
         {% if collections.publishedEpisodes.length %}<a href="/episodes/">Episodes</a>{% endif %}
         {% if site.facebookUrl %}<a href="{{ site.facebookUrl | escape }}" target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens in new tab)</span></a>{% endif %}
-        <a class="button button-small" href="/#updates">Get launch updates <span aria-hidden="true">↗</span></a>
+        {% if site.newsletterAction %}<a class="button button-small" href="/#updates">Get launch updates <span aria-hidden="true">↗</span></a>{% endif %}
       </nav>
     </div>
   </header>
