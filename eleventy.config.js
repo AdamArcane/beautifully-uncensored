@@ -1,5 +1,6 @@
 module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/subscribe.php": "subscribe.php" });
   eleventyConfig.addCollection("publishedEpisodes", collection => collection.getFilteredByGlob("src/episodes/*.md")
     .filter(item => item.data.status === "published" && new Date(item.data.publishDate) <= new Date())
     .sort((a,b) => new Date(b.data.publishDate) - new Date(a.data.publishDate)));
