@@ -8,7 +8,7 @@
   <title>{{ title | default(site.title) | escape }}{% if title and title != site.title %} · {{ site.title }}{% endif %}</title>
   <link rel="canonical" href="{{ page.url | absolute(site) }}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css?v=b07bf85">
+  <link rel="stylesheet" href="/assets/style.css?v=guest-20261129">
   <meta property="og:type" content="{% if episode %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ title | default(site.title) | escape }}">
   <meta property="og:description" content="{{ (description or site.description) | escape }}">
@@ -23,7 +23,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Beautifully Uncensored, home"><span class="brand-script">Beautifully</span><span class="brand-serif">UNCENSORED</span><span class="brand-by">WITH AMBER LEE</span></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="/#expect">The show</a><a href="/about/">About Amber</a>
+        <a href="/#expect">The show</a><a href="/about/">About Amber</a><a href="/guest-interest/">Be a guest</a>
         {% if collections.publishedEpisodes.length %}<a href="/episodes/">Episodes</a>{% endif %}
         {% if site.facebookUrl %}<a href="{{ site.facebookUrl | escape }}" target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens in new tab)</span></a>{% endif %}
         {% if site.newsletterAction %}<a class="button button-small" href="/#updates">Get launch updates <span aria-hidden="true">↗</span></a>{% endif %}
@@ -33,7 +33,7 @@
   <main id="main">{{ content | safe }}</main>
   <footer class="site-footer">
     <div class="wrap footer-inner"><div><a class="footer-brand" href="/">Beautifully <em>Uncensored.</em></a><p>Finding the light without denying the dark.</p></div>
-      <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>{% if site.contactEmail %}<a href="mailto:{{ site.contactEmail | escape }}">Contact</a>{% endif %}{% if site.facebookUrl %}<a href="{{ site.facebookUrl | escape }}" target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens in new tab)</span></a>{% endif %}</nav>
+      <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/guest-interest/">Be a guest</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>{% if site.contactEmail %}<a href="mailto:{{ site.contactEmail | escape }}">Contact</a>{% endif %}{% if site.facebookUrl %}<a href="{{ site.facebookUrl | escape }}" target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(opens in new tab)</span></a>{% endif %}</nav>
       <p class="copyright">© {{ buildYear }} Beautifully Uncensored with Amber Lee.</p>
     </div>
   </footer>

@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Be a guest
+description: Interested in joining Amber Lee on Beautifully Uncensored? Share your story and express interest in being a guest.
+permalink: /guest-interest/index.html
+---
+<section class="interior section guest-interest" aria-labelledby="guest-title">
+  <div class="wrap narrow">
+    <p class="kicker">JOIN THE CONVERSATION</p>
+    <h1 id="guest-title">Have a story<br><em>to share?</em></h1>
+    <p class="intro">Beautifully Uncensored makes room for honest conversations about the messy, beautiful parts of being human.</p>
+    <p>If you'd like to be part of the show, tell us a little about yourself and what you'd like to talk about. Amber will review your note and reach out if it feels like a fit.</p>
+    <div class="guest-form">
+      <iframe id="webform-8" src="https://cloud.arcanetechct.com/apps/webforms/f/3kqxz3cgpj00rlwe7ya3dnyyx33ogy9e/embed" title="Beautifully Uncensored – Guest Interest" width="100%" height="600" style="border:0;max-width:100%" loading="lazy"></iframe>
+    </div>
+    <p class="micro">Your response is sent through Arcane Cloud. <a href="/privacy/">How we use your information</a>.</p>
+  </div>
+</section>
+<script>
+window.addEventListener("message", function (event) {
+  var frame = document.getElementById("webform-8");
+  if (event.origin === "https://cloud.arcanetechct.com" && frame && event.source === frame.contentWindow && event.data && event.data.type === "webforms:height" && Number.isFinite(event.data.height) && event.data.height > 0) {
+    frame.style.height = Math.ceil(event.data.height) + "px";
+  }
+});
+</script>
