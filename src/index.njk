@@ -21,13 +21,13 @@ title: Beautifully Uncensored with Amber Lee
     <div>
       <p class="kicker">THE BEAUTIFULLY UNCENSORED NEWSLETTER</p>
       <h2 id="updates-title">Be part of<br><em>the beginning.</em></h2>
-      <p>Get notes from Amber, news about the show, and updates on how to join what we’re building together.</p>
+      <p>The community starts here. Get notes from Amber, news about the show, and invitations to connect as we grow.</p>
     </div>
     <div class="signup-card">
       <span class="card-spark" aria-hidden="true">✳</span>
       <h3>Let’s keep in touch.</h3>
       {% if site.newsletterUrl %}
-      <p>Open our signup form to get updates by email.</p>
+      <p>Sign up for emails from Beautifully Uncensored.</p>
       <a class="button" href="{{ site.newsletterUrl | escape }}" data-umami-event="newsletter-signup-open">Be Part of the Beginning <span aria-hidden="true">↗</span></a>
       <p class="micro">Unsubscribe anytime. <a href="/privacy/">Privacy details</a>.</p>
       {% else %}
@@ -69,7 +69,7 @@ title: Beautifully Uncensored with Amber Lee
     <p class="kicker">WHERE THE CONVERSATION CONTINUES</p>
     <h2 id="bu-social-title">BU Social</h2>
     <p class="community-lead">Be Social. Be Connected. BeU.</p>
-    <p>We’re building a social network centered around genuine human connection, community and support. A place to be yourself and find people who get you.</p>
+    <p>BU Social is where the conversations from Beautifully Uncensored will continue. We’re building a social network centered around genuine human connection, community and support.</p>
     <p>Donation-based. Community-driven. Built for real people.</p>
     <a class="button button-light" href="{{ site.buSocialUrl | escape }}" data-umami-event="bu-social-open">Discover BU Social <span aria-hidden="true">↗</span></a>
   </div>
@@ -79,7 +79,8 @@ title: Beautifully Uncensored with Amber Lee
   <div class="wrap updates-grid">
     <div>
       <h2 id="community-title">Stay <em>connected.</em></h2>
-      <p>Follow Amber on social for updates. Join the email list for show news and early access to interviews and exclusive content as they become available.</p>
+      {% if site.facebookUrl or site.tiktokUrl or site.instagramUrl or site.youtubeUrl %}<p>Follow Amber on social to discover the show and share it with friends.</p>{% endif %}
+      <p>Join the email list for show news and early access to interviews and exclusive content as they become available.</p>
       {% include "social-links.njk" %}
     </div>
     <div class="signup-card">
@@ -88,7 +89,7 @@ title: Beautifully Uncensored with Amber Lee
       {% if site.privateCommunityUrl %}
       <a class="text-link" href="{{ site.privateCommunityUrl | escape }}" data-umami-event="private-community-open">Explore Beautifully Unhinged <span aria-hidden="true">↗</span></a>
       {% else %}
-      <a class="text-link" href="#updates">See newsletter updates <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#updates" data-umami-event="newsletter-section" data-umami-event-placement="community">Get updates by email <span aria-hidden="true">↗</span></a>
       {% endif %}
     </div>
   </div>

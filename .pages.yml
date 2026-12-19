@@ -15,6 +15,7 @@ content:
       - { name: launch, label: Launch label, type: string }
       - { name: description, label: Search description, type: text }
       - { name: intro, label: What to expect intro, type: text }
+      - { name: aboutIntro, label: Amber bio opening line, type: string }
       - { name: about, label: Amber introduction, type: text }
       - { name: hostPhoto, label: Approved Amber portrait, type: image }
       - { name: facebookUrl, label: Verified Facebook URL, type: string }
