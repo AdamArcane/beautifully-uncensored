@@ -16,10 +16,15 @@ content:
       - { name: description, label: Search description, type: text }
       - { name: intro, label: What to expect intro, type: text }
       - { name: about, label: Amber introduction, type: text }
+      - { name: hostPhoto, label: Approved Amber portrait, type: image }
       - { name: facebookUrl, label: Verified Facebook URL, type: string }
+      - { name: tiktokUrl, label: Verified TikTok URL, type: string }
+      - { name: instagramUrl, label: Verified Instagram URL, type: string }
+      - { name: youtubeUrl, label: Verified YouTube URL, type: string }
+      - { name: privateCommunityUrl, label: Approved Beautifully Unhinged access URL, type: string }
+      - { name: buSocialUrl, label: BU Social URL, type: string }
       - { name: contactEmail, label: Public contact email, type: string }
-      - { name: newsletterAction, label: Newsletter form endpoint, type: string }
-      - { name: newsletterProviderName, label: Newsletter provider name, type: string }
+      - { name: newsletterUrl, label: Public Keila signup form URL, type: string }
       - { name: url, label: Site URL, type: string, readonly: true }
   - name: episodes
     label: Episodes

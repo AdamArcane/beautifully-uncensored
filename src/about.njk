@@ -1,6 +1,26 @@
 ---
 layout: base.njk
-title: About the show
+title: Meet Amber Lee
+description: Meet Amber Lee, the voice behind Beautifully Uncensored. A little outspoken, a little unconventional, and unapologetically human.
 permalink: /about/index.html
 ---
-<section class="interior section"><div class="wrap narrow"><p class="kicker">THE STORY SO FAR</p><h1>Real life. <em>Out loud.</em></h1><p class="intro">{{ site.tagline }}</p><p>{{ site.about }}</p><p>Beautifully Uncensored is about honest conversations around life, love, loss, identity, resilience and the absurdity of being human. We can hold space for difficult stories and still find reasons to laugh.</p><blockquote>“I’m a lighthouse, not a coach.”</blockquote><p>This show shares conversation and lived experience. It does not provide therapy, medical care or individualized advice.</p><a class="button" href="/#expect">Explore the show <span aria-hidden="true">↗</span></a></div></section>
+<section class="interior section" aria-labelledby="about-title">
+  <div class="wrap host-grid">
+    {% include "host-art.njk" %}
+    <div class="host-copy">
+      <h1 id="about-title">Meet <em>Amber Lee</em></h1>
+      <p class="intro">{{ site.aboutIntro | escape }}</p>
+      <p>{{ site.about | escape }}</p>
+      <p>My life hasn't exactly been a fairy tale. I've experienced trauma, devastating loss, complicated relationships, major health challenges and more than a few moments when I had to completely rebuild myself. Navigating complex PTSD, ADHD and the realities of grief has taught me that healing is rarely pretty, predictable or linear.</p>
+      <p>But somewhere along the way, I discovered that my ability to find humor in the darkness and speak openly about the things we're taught to hide could help other people feel a little less alone.</p>
+      <p>I'm not a therapist, a guru or a life coach. I'm a lighthouse. I'm not here to tell you how to navigate your storm. I'm here to remind you that there's still light, even when you can't see it.</p>
+      <p>That's why I created Beautifully Uncensored. I wanted to build something meaningful — a space for ordinary people with extraordinary stories, where we can have honest conversations, challenge stigmas, laugh at the absurdity of life and celebrate the beautifully imperfect humans we are.</p>
+      <p>I believe healing is possible, vulnerability is powerful, kindness matters, and you don't need to have your shit together to make a difference in this world.</p>
+      <p>I'm still figuring life out, just like everybody else.</p>
+      <p>And that's precisely the point.</p>
+      <p>{{ site.tagline | escape }}</p>
+      <p>— Amber Lee 💜</p>
+      <a class="button" href="/#updates">Be Part of the Beginning <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>

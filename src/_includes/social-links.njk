@@ -1,0 +1,13 @@
+{% set profiles = [
+  {name: "Facebook", url: site.facebookUrl},
+  {name: "TikTok", url: site.tiktokUrl},
+  {name: "Instagram", url: site.instagramUrl},
+  {name: "YouTube", url: site.youtubeUrl}
+] %}
+{% if site.facebookUrl or site.tiktokUrl or site.instagramUrl or site.youtubeUrl %}
+<ul class="social-links" aria-label="Follow Beautifully Uncensored">
+  {% for profile in profiles %}
+    {% if profile.url %}<li><a class="text-link" href="{{ profile.url | escape }}" data-umami-event="social-profile-open" data-umami-event-platform="{{ profile.name | lower }}">{{ profile.name }} <span aria-hidden="true">↗</span></a></li>{% endif %}
+  {% endfor %}
+</ul>
+{% endif %}
