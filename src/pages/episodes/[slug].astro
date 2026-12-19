@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatEpisodeDate, getPublishedEpisodes } from '../../lib/episodes';
+
+export const getStaticPaths = (async () => {
+  const episodes = await getPublishedEpisodes();
+  return episodes.map(({ entry, date }) => ({
+    params: { slug: entry.id },
+    props: { entry, date },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry, date } = Astro.props;
+const { title, guest, contentNote, excerpt, watchUrl, listenUrl, transcriptUrl } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={title} episode>
+  <section class="interior section">
+    <article class="wrap narrow">
+      <p class="kicker">BEAUTIFULLY UNCENSORED / EPISODE</p>
+      <h1>{title}</h1>
+      <p class="episode-meta">{formatEpisodeDate(date)}{guest && ` · With ${guest}`}</p>
+      {contentNote && <p class="micro"><strong>Content note:</strong> {contentNote}</p>}
+      <p class="intro">{excerpt}</p>
+      <div class="episode-actions">
+        {watchUrl && <a class="button" href={watchUrl}>Watch episode ↗</a>}
+        {listenUrl && <a class="button" href={listenUrl}>Listen to episode ↗</a>}
+      </div>
+      <div class="show-notes"><Content /></div>
+      {transcriptUrl && <p><a href={transcriptUrl}>Read the transcript →</a></p>}
+      <p><a href="/episodes/">← All episodes</a></p>
+    </article>
+  </section>
+</BaseLayout>

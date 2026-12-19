@@ -1,5 +1,5 @@
 media:
-  input: src/assets/uploads
+  input: public/assets/uploads
   output: /assets/uploads
 content:
   - name: site
@@ -31,7 +31,7 @@ content:
     label: Episodes
     type: collection
     path: src/episodes
-    exclude: [episodes.11tydata.js, "*.sample"]
+    exclude: [example.md]
     filename: "{primary}.md"
     view: { primary: title, sort: publishDate, order: desc }
     fields:

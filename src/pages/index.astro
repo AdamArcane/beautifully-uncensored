@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../_data/site.json';
+import HostArt from '../components/HostArt.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+
+<BaseLayout title="Beautifully Uncensored with Amber Lee">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-image" aria-hidden="true"></div><div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <p class="eyebrow"><span class="eyebrow-line"></span> WITH AMBER LEE <span class="eyebrow-line"></span></p>
+      <h1 id="hero-title"><span class="hero-script">Beautifully</span><span class="hero-title-main">Uncensored<span class="period">.</span></span></h1>
+      <p class="hero-tagline">{site.tagline}</p>
+      <p class="hero-statement">{site.statement}</p>
+      <div class="hero-actions">
+        <a href="#updates" class="button" data-umami-event="newsletter-section">Be Part of the Beginning <span aria-hidden="true">↗</span></a>
+        <span class="launch-pill"><span class="live-dot" aria-hidden="true"></span>{site.launch}</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates" class="updates section" aria-labelledby="updates-title">
+    <div class="wrap updates-grid">
+      <div>
+        <p class="kicker">THE BEAUTIFULLY UNCENSORED NEWSLETTER</p>
+        <h2 id="updates-title">Be part of<br><em>the beginning.</em></h2>
+        <p>The community starts here. Get notes from Amber, news about the show, and invitations to connect as we grow.</p>
+      </div>
+      <div class="signup-card">
+        <span class="card-spark" aria-hidden="true">✳</span>
+        <h3>Let’s keep in touch.</h3>
+        {site.newsletterUrl ? (
+          <>
+            <p>Sign up for emails from Beautifully Uncensored.</p>
+            <a class="button" href={site.newsletterUrl} data-umami-event="newsletter-signup-open">Be Part of the Beginning <span aria-hidden="true">↗</span></a>
+            <p class="micro">Unsubscribe anytime. <a href="/privacy/">Privacy details</a>.</p>
+          </>
+        ) : (
+          <p>Email signup is coming soon. In the meantime, see how to <a href="#community">stay connected</a>.</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section id="expect" class="expect section" aria-labelledby="expect-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><p class="kicker">THE SHOW</p><h2 id="expect-title">A little light.<br><em>A lot of truth.</em></h2></div>
+        <p>{site.intro}</p>
+      </div>
+      <div class="theme-grid">
+        <article class="theme-card"><span class="theme-symbol" aria-hidden="true">✦</span><h3>Real stories</h3><p>Life, love, loss, identity and all the beautiful mess in between.</p></article>
+        <article class="theme-card"><span class="theme-symbol" aria-hidden="true">◎</span><h3>Honest conversations</h3><p>Room to talk about what hurts, what helps, and what we’re still figuring out.</p></article>
+        <article class="theme-card"><span class="theme-symbol" aria-hidden="true">☺</span><h3>Room for laughter</h3><p>Because sometimes the most human thing you can do on a hard day is laugh with someone who gets it.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="amber" class="host section" aria-labelledby="host-title">
+    <div class="wrap host-grid">
+      <HostArt />
+      <div class="host-copy">
+        <p class="kicker">MEET YOUR HOST</p>
+        <h2 id="host-title">Hi, I’m<br><em>Amber Lee.</em></h2>
+        <p class="host-lead">{site.aboutIntro}</p>
+        <p>{site.about}</p>
+        <a class="text-link" href="/about/">More about Amber <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="bu-social" class="follow section" aria-labelledby="bu-social-title">
+    <div class="wrap follow-inner">
+      <p class="kicker">WHERE THE CONVERSATION CONTINUES</p>
+      <h2 id="bu-social-title">BU Social</h2>
+      <p class="community-lead">Be Social. Be Connected. BeU.</p>
+      <p>BU Social is where the conversations from Beautifully Uncensored will continue. We’re building a social network centered around genuine human connection, community and support.</p>
+      <p>Donation-based. Community-driven. Built for real people.</p>
+      <a class="button button-light" href={site.buSocialUrl} data-umami-event="bu-social-open">Discover BU Social <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section id="community" class="community section" aria-labelledby="community-title">
+    <div class="wrap updates-grid">
+      <div>
+        <h2 id="community-title">Stay <em>connected.</em></h2>
+        {(site.facebookUrl || site.tiktokUrl || site.instagramUrl || site.youtubeUrl) && (<p>Follow Amber on social to discover the show and share it with friends.</p>)}
+        <p>Join the email list for show news and early access to interviews and exclusive content as they become available.</p>
+        <SocialLinks />
+      </div>
+      <div class="signup-card">
+        <h3>Beautifully Unhinged</h3>
+        <p>Beautifully Unhinged is Amber’s private community. Subscribe to hear how to connect with the group and what’s available to members.</p>
+        {site.privateCommunityUrl ? (
+          <a class="text-link" href={site.privateCommunityUrl} data-umami-event="private-community-open">Explore Beautifully Unhinged <span aria-hidden="true">↗</span></a>
+        ) : (
+          <a class="text-link" href="#updates" data-umami-event="newsletter-section" data-umami-event-placement="community">Get updates by email <span aria-hidden="true">↗</span></a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="follow section" aria-labelledby="guest-invite-title">
+    <div class="wrap follow-inner">
+      <h2 id="guest-invite-title">Have a story<br><em>to share?</em></h2>
+      <p>Interested in being part of a conversation on Beautifully Uncensored? We’d love to hear from you.</p>
+      <a class="button button-light" href="/guest-interest/" data-umami-event="guest-application-open">Be a guest <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

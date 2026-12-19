@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { episodePath, formatEpisodeDate, getPublishedEpisodes } from '../../lib/episodes';
+
+const episodes = await getPublishedEpisodes();
+---
+
+<BaseLayout title="Episodes">
+  <section class="interior section">
+    <div class="wrap">
+      <p class="kicker">THE CONVERSATIONS</p>
+      <h1>Episodes<span class="period">.</span></h1>
+      <div class="theme-grid">
+        {episodes.map(({ entry, date }) => (
+          <article class="theme-card">
+            <p class="kicker">{formatEpisodeDate(date)}</p>
+            <h2><a href={episodePath(entry.id)}>{entry.data.title}</a></h2>
+            <p>{entry.data.excerpt}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

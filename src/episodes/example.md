@@ -10,4 +10,4 @@ listenUrl: ""
 transcriptUrl: ""
 ---
 
-Write show notes here. Rename this file to a `.md` extension when you are ready to edit it through the CMS.
+Write show notes here. Copy this draft to a new Markdown file for each episode.

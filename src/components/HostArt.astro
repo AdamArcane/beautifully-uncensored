@@ -1,0 +1,7 @@
+---
+import site from '../_data/site.json';
+---
+
+<div class:list={['host-art', { 'host-art-portrait': site.hostPhoto }]} aria-hidden={site.hostPhoto ? undefined : 'true'}>
+  {site.hostPhoto && <img src={site.hostPhoto} alt="Amber Lee" loading="lazy" decoding="async">}
+</div>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../_data/site.json';
+---
+
+<BaseLayout title="Privacy" description="How Beautifully Uncensored uses information from site visits, newsletter signups, and guest inquiries.">
+  <section class="interior section">
+    <div class="wrap narrow">
+      <h1>Privacy<span class="period">.</span></h1>
+      <h2>Visiting this site</h2>
+      <p>This website does not provide accounts. The hosting provider may process information such as your IP address and browser request to deliver and protect the site. {site.analyticsScriptUrl && site.analyticsWebsiteId && 'We use Umami to measure visits, link clicks, and which sites or campaigns bring visitors here.'}</p>
+      {site.newsletterUrl && (
+        <>
+          <h2>Newsletter</h2>
+          <p>Keila processes your email address when you sign up for updates. We use it to send you news about Beautifully Uncensored and its related community. You can unsubscribe using the link in our emails.</p>
+        </>
+      )}
+      <h2>Guest inquiries</h2>
+      <p>Arcane Cloud hosts the guest application. We use your submission to review your interest and contact you about the show. Share only what you’re comfortable including in an initial inquiry. A guest inquiry does not sign you up for the newsletter.</p>
+      <h2>Other sites</h2>
+      <p>BU Social, social media platforms, and private community services handle information under their own privacy terms. Newsletter signup does not create an account on those services.</p>
+      {site.contactEmail && (
+        <>
+          <h2>Privacy questions</h2>
+          <p>Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
