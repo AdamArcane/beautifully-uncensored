@@ -27,19 +27,26 @@ import SocialLinks from '../components/SocialLinks.astro';
         <h2 id="updates-title">Be part of<br><em>the beginning.</em></h2>
         <p>The community starts here. Get notes from Amber, news about the show, and invitations to connect as we grow.</p>
       </div>
-      <div class="signup-card">
-        <span class="card-spark" aria-hidden="true">✳</span>
-        <h3>Let’s keep in touch.</h3>
-        {site.newsletterUrl ? (
-          <>
-            <p>Sign up for emails from Beautifully Uncensored.</p>
-            <a class="button" href={site.newsletterUrl} data-umami-event="newsletter-signup-open">Be Part of the Beginning <span aria-hidden="true">↗</span></a>
+      {site.newsletterUrl ? (
+        <div class="newsletter-signup">
+          <iframe
+            src={site.newsletterUrl}
+            title="Beautifully Uncensored newsletter signup"
+            height="420"
+            loading="lazy"
+          ></iframe>
+          <div class="newsletter-details">
             <p class="micro">Unsubscribe anytime. <a href="/privacy/">Privacy details</a>.</p>
-          </>
-        ) : (
+            <a class="micro" href={site.newsletterUrl} data-umami-event="newsletter-signup-open">Open signup form directly</a>
+          </div>
+        </div>
+      ) : (
+        <div class="signup-card">
+          <span class="card-spark" aria-hidden="true">✳</span>
+          <h3>Let’s keep in touch.</h3>
           <p>Email signup is coming soon. In the meantime, see how to <a href="#community">stay connected</a>.</p>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   </section>
 
@@ -109,3 +116,39 @@ import SocialLinks from '../components/SocialLinks.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .newsletter-signup {
+    min-width: 0;
+    container-type: inline-size;
+    background: white;
+    border-top: 3px solid var(--pink);
+    box-shadow: 0 20px 55px #2e142213;
+  }
+
+  .newsletter-signup iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+
+  /* Keila's CAPTCHA has a fixed width inside the hosted form. */
+  @container (max-width: 335px) {
+    .newsletter-signup iframe { zoom: .84; }
+  }
+
+  .newsletter-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    padding: 0 16px;
+  }
+
+  .newsletter-details > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

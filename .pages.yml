@@ -23,7 +23,7 @@ content:
       - { name: instagramUrl, label: Verified Instagram URL, type: string }
       - { name: youtubeUrl, label: Verified YouTube URL, type: string }
       - { name: privateCommunityUrl, label: Approved Beautifully Unhinged access URL, type: string }
-      - { name: buSocialUrl, label: BU Social URL, type: string }
+      - { name: buSocialUrl, label: BeU Social URL, type: string }
       - { name: contactEmail, label: Public contact email, type: string }
       - { name: newsletterUrl, label: Public Keila signup form URL, type: string }
       - { name: url, label: Site URL, type: string, readonly: true }
